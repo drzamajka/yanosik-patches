@@ -4,6 +4,13 @@ Niezależny zestaw **9 łatek do Yanosika** dla Androida, zgodny z [Morphe](http
 Projekt skupia się na aplikacji `pl.neptis.yanosik.mobi.android`. Repozytorium zawiera kod łatek
 i profil emulatora Android Auto. Pliki aplikacji i klucze podpisujące pozostają lokalne.
 
+## Pobierz łatkę mapy
+
+[Pobierz yanosik-cluster-0.1.0.mpp](https://github.com/drzamajka/yanosik-patches/releases/download/v0.1.0/yanosik-cluster-0.1.0.mpp)
+z [wydania v0.1.0](https://github.com/drzamajka/yanosik-patches/releases/tag/v0.1.0).
+Ten pakiet zawiera wyłącznie **Enable Android Auto cluster map**. Po zaimportowaniu pliku
+w Morphe zaznacz łatkę ręcznie. Pełny katalog repozytorium obejmuje dziewięć łatek.
+
 ## Mapa na licznikach Android Auto
 
 Opcjonalna łatka **Enable Android Auto cluster map** wyświetla mapę na drugim ekranie.
@@ -18,7 +25,13 @@ bez wyznaczonej trasy.
 | Wersja ARM64 | Kod wersji | Stan mapy na licznikach |
 | --- | --- | --- |
 | 26.11.0 | 6012229 | Działanie potwierdzone na testowanej kopii aplikacji |
-| 26.11.1 | 6012232 | Eksperymentalna. Testowany APKM po podpisaniu otwiera Google Play i kończy pracę podczas startu |
+| 26.11.1 | 6012232 | Eksperymentalna. Testowana aplikacja z PairIP nie uruchamia się po ponownym podpisaniu |
+
+> [!WARNING]
+> **Yanosik 26.11.1 z PairIP** wymaga rozwiązania problemu ze startem aplikacji przed użyciem mapy.
+> W testowanej wersji aplikacja otwiera Google Play i kończy pracę w `libpairipcore.so`
+> jeszcze przed uruchomieniem Android Auto. Sama łatka mapy nie rozwiązuje tego problemu.
+> Pakiet nie zawiera łatki omijającej PairIP. Działanie mapy potwierdzono na wersji **26.11.0**.
 
 ## Zgodność łatek
 
@@ -49,11 +62,18 @@ W systemach Linux i macOS użyj `./gradlew` zamiast `.\gradlew.bat`.
 Wynikowy pakiet `.mpp` znajdziesz w `patches/build/libs/`.
 Po zmianie listy łatek dołącz do commitu wygenerowany `patches-list.json`.
 
-Aby zastosować tylko mapę na licznikach, umieść lokalnie Morphe Desktop CLI jako `cli.jar`
-oraz zgodny plik aplikacji jako `Yanosik_26.11.0.apk`. Dla wersji projektu 0.1.0 użyj
+Osobny pakiet mapy możesz zbudować poleceniem
 
 ```powershell
-java -jar cli.jar patch --exclusive -p patches/build/libs/patches-0.1.0.mpp -e "Enable Android Auto cluster map" -o Yanosik-cluster.apk Yanosik_26.11.0.apk
+.\gradlew.bat :patches:buildAndroid -PclusterOnly=true
+```
+
+Wynik znajdziesz w `patches/build/cluster/libs/`. Aby zastosować łatkę w Morphe Desktop CLI,
+umieść pobrany lub zbudowany plik `.mpp` w jednym katalogu z `cli.jar` i własną kopią
+`Yanosik_26.11.0.apk`, a następnie uruchom
+
+```powershell
+java -jar cli.jar patch --exclusive -p yanosik-cluster-0.1.0.mpp -e "Enable Android Auto cluster map" -o Yanosik-cluster.apk Yanosik_26.11.0.apk
 ```
 
 ## Dwa ekrany w emulatorze

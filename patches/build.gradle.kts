@@ -1,9 +1,12 @@
 group = "app.polishapps"
 
+val clusterOnly = providers.gradleProperty("clusterOnly").orNull == "true"
+
 patches {
     about {
-        name = "Yanosik Patches"
-        description = "Independent patches for Yanosik, including the Android Auto cluster map"
+        name = if (clusterOnly) "Yanosik Cluster Map" else "Yanosik Patches"
+        description = if (clusterOnly) "Yanosik map on the Android Auto instrument cluster"
+            else "Independent patches for Yanosik, including the Android Auto cluster map"
         source = "https://github.com/drzamajka/yanosik-patches"
         author = "drzamajka and Morphed PL contributors"
         contact = "na"
@@ -12,17 +15,31 @@ patches {
     }
 }
 
-// Separate configuration so gson is available at runtime for the
-// generatePatchesList task but never bundled into the APK.
-val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
+if (clusterOnly) {
+    // Keep the standalone bundle separate from the full catalog, including its DEX inputs.
+    layout.buildDirectory.set(layout.projectDirectory.dir("build/cluster"))
+    kotlin.sourceSets.named("main") {
+        kotlin.include(
+            "app/polishapps/patches/shared/Constants.kt",
+            "app/polishapps/patches/shared/Utils.kt",
+            "app/polishapps/patches/yanosik/androidauto/EnableClusterMapPatch.kt",
+        )
+    }
+    sourceSets.named("main") {
+        resources.setSrcDirs(emptyList<String>())
+    }
+    tasks.jar {
+        archiveBaseName.set("yanosik-cluster")
+    }
+} else {
+    // Gson is only used by the catalog generator.
+    val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
+    dependencies {
+        compileOnly(libs.gson)
+        patchListGeneratorClasspath(libs.gson)
+    }
 
-dependencies {
-    compileOnly(libs.gson)
-    patchListGeneratorClasspath(libs.gson)
-}
-
-tasks {
-    register<JavaExec>("generatePatchesList") {
+    tasks.register<JavaExec>("generatePatchesList") {
         description = "Generate the Yanosik patch catalog from the built bundle"
 
         dependsOn(build)
