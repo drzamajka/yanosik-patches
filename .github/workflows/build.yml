@@ -41,15 +41,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon
 
-      - name: Build standalone cluster map
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid -PclusterOnly=true --no-daemon
-
-      - name: Save standalone MPP
+      - name: Save Android bundle and generated catalog
         uses: actions/upload-artifact@v7
         with:
-          name: yanosik-cluster
-          path: patches/build/cluster/libs/yanosik-cluster-*.mpp
+          name: yanosik-patches
+          path: |
+            patches/build/libs/patches-*.mpp
+            !patches/build/libs/*-sources.mpp
+            !patches/build/libs/*-javadoc.mpp
+            patches-list.json
           if-no-files-found: error
           retention-days: 7

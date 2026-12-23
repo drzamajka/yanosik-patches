@@ -6,6 +6,11 @@ android {
     namespace = "app.polishapps.extension"
 }
 
+// This extension is only used by the entitlement patch outside the published bundle.
+tasks.withType<JavaCompile>().configureEach {
+    exclude("**/YanosikPatch.java")
+}
+
 // The extension is plain Java. Keep the Kotlin stdlib out of extension.mpe, otherwise Morphe merges
 // those classes into the (Kotlin, R8 obfuscated) app that is being patched.
 configurations.configureEach {
