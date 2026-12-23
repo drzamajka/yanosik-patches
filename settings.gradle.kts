@@ -1,4 +1,4 @@
-rootProject.name = "morphed-pl"
+rootProject.name = "yanosik-patches"
 
 pluginManagement {
     repositories {

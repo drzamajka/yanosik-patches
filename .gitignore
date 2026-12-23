@@ -113,17 +113,30 @@ gradle-app.setting
 # # Work around https://youtrack.jetbrains.com/issue/IDEA-116898
 # gradle/wrapper/gradle-wrapper.properties
 
-# Potentially copyrighted test APK
+# Local Android inputs, generated bundles and signing keys
 *.apk
+*.apkm
+*.apks
+*.xapk
+*.aab
+*.mpp
+*.mpe
+*.jks
+*.keystore
+*.p12
+*.bks
+*.pem
+*.key
+morphe-data/
+
+# Local project tooling
+.serena/
 
 # Ignore vscode config
 .vscode/
 
 # Dependency directories
 node_modules/
-
-# gradle properties, due to Github token
-./gradle.properties
 
 # Ignore IDEA files
 .idea/

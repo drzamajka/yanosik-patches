@@ -2,12 +2,12 @@ group = "app.polishapps"
 
 patches {
     about {
-        name = "Morphed PL"
-        description = "Morphe patches for Polish Android apps"
-        source = "https://github.com/RikoDEV/morphed-pl"
-        author = "RikoDEV"
+        name = "Yanosik Patches"
+        description = "Independent patches for Yanosik, including the Android Auto cluster map"
+        source = "https://github.com/drzamajka/yanosik-patches"
+        author = "drzamajka and Morphed PL contributors"
         contact = "na"
-        website = "na"
+        website = "https://github.com/drzamajka/yanosik-patches"
         license = "GPLv3"
     }
 }
@@ -23,16 +23,11 @@ dependencies {
 
 tasks {
     register<JavaExec>("generatePatchesList") {
-        description = "Build patch with patch list"
+        description = "Generate the Yanosik patch catalog from the built bundle"
 
         dependsOn(build)
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
-    }
-
-    // Used by gradle-semantic-release-plugin.
-    publish {
-        dependsOn("generatePatchesList")
     }
 }

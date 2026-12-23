@@ -1,10 +1,9 @@
-name: Build
+name: Build Yanosik Patches
 
 on:
   pull_request:
   push:
-    branches-ignore:
-      - dev
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -37,7 +36,7 @@ jobs:
 
       # Building resolves the `app.morphe.patches` Gradle plugin from the Morphe
       # registry (maven.pkg.github.com/MorpheApp/registry), which needs a token.
-      - name: Build .mpp
+      - name: Build the Android bundle and patch catalog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: ./gradlew :patches:buildAndroid :patches:generatePatchesList --no-daemon

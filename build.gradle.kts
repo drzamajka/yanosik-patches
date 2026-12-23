@@ -1,1 +1,1 @@
-// Root build configuration for Morphed PL (Morphe patches for Polish apps)
+// The settings plugin configures the patches and extension modules.
