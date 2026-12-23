@@ -5,8 +5,11 @@ val clusterOnly = providers.gradleProperty("clusterOnly").orNull == "true"
 patches {
     about {
         name = if (clusterOnly) "Yanosik Cluster Map" else "Yanosik Patches"
-        description = if (clusterOnly) "Yanosik map on the Android Auto instrument cluster"
-            else "Independent patches for Yanosik, including the Android Auto cluster map"
+        description = if (clusterOnly) {
+            "Yanosik map on the Android Auto instrument cluster"
+        } else {
+            "Independent patches for Yanosik, including the Android Auto cluster map"
+        }
         source = "https://github.com/drzamajka/yanosik-patches"
         author = "drzamajka and Morphed PL contributors"
         contact = "na"
@@ -42,7 +45,7 @@ if (clusterOnly) {
     tasks.register<JavaExec>("generatePatchesList") {
         description = "Generate the Yanosik patch catalog from the built bundle"
 
-        dependsOn(build)
+        dependsOn("build")
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
         mainClass.set("util.PatchListGeneratorKt")
