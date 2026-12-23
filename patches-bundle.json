@@ -1,0 +1,7 @@
+{
+  "created_at": "2026-12-23T12:58:07",
+  "description": "Yanosik Patches 0.2.0 zawiera siedem łatek dla 26.11.0 i eksperymentalnej 26.11.1. Mapę na licznikach Android Auto włącz ręcznie. W testowanej wersji 26.11.1 z PairIP po ponownym podpisaniu występuje błąd podczas uruchamiania.",
+  "download_url": "https://github.com/drzamajka/yanosik-patches/releases/download/v0.2.0/patches-0.2.0.mpp",
+  "signature_download_url": "",
+  "version": "0.2.0"
+}
