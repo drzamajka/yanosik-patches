@@ -9,8 +9,9 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_26_11
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.MethodTarget
 import app.polishapps.patches.shared.targetsFor
 import com.android.tools.smali.dexlib2.Opcode
@@ -68,6 +69,31 @@ private val targetsByVersion = mapOf(
         sheetDraggable = "Lmv4;->e",
         dragHandle = "Lh4c;->g",
     ),
+    YANOSIK_26_11_1 to ShelfTargets(
+        searchMenu = MethodTarget(
+            "Ln88;", "e", listOf("Liw4;", "Lmxi;", "Lmw4;", "Ltwc;", "Lop3;", "I"), "V",
+        ),
+        shortcutTiles = "Lt8d;->i",
+        footerRows = "Lrkp;->a",
+        sheet = MethodTarget(
+            "Lzv4;", "invoke", listOf("Ljava/lang/Object;", "Ljava/lang/Object;"), "Ljava/lang/Object;",
+        ),
+        sheetHost = MethodTarget(
+            "Ls14;",
+            "e",
+            listOf(
+                "Ljava/lang/Object;", "Lqg8;", "Luv4;", "Lmw4;", "Ltwc;", "Lv3o;", "Lqg8;", "Lqg8;", "Log8;",
+                "Lqg8;", "Lgh8;", "Lih8;", "Lgn3;", "Lop3;", "I", "I", "I",
+            ),
+            "V",
+        ),
+        sheetContent = "Lzv4;->H:Ljava/lang/Object;",
+        searchState = "Ld78;",
+        sheetShadow = "Lelj;->e",
+        sheetBackground = "Li9c;->o",
+        sheetDraggable = "Lmw4;->e",
+        dragHandle = "Lf5c;->g",
+    ),
 )
 
 /** `0.6f`, the opacity of the scrim behind a fully expanded sheet. */
@@ -105,7 +131,7 @@ val tinyMapShelfPatch = bytecodePatch(
     description = "Leaves only a floating search box at the bottom of the map.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK_26_11_0)
+    compatibleWith(COMPATIBILITY_YANOSIK_26_11)
 
     execute {
         val targets = targetsFor(targetsByVersion)

@@ -25,7 +25,7 @@ Lokalny import pliku nie zapewnia automatycznych aktualizacji.
 | --- | --- |
 | 26.8.1, 26.9.0, 26.10.0 | 4 — ograniczenie telemetrii, ciemny ekran główny, usunięcie reklam i radia |
 | 26.11.0 | 7 — powyższe cztery, mapa na licznikach, mniejszy panel mapy i ukrycie przycisku ustawień mapy |
-| 26.11.1 | 1 — eksperymentalna mapa na licznikach |
+| 26.11.1 | 7 — ten sam zestaw co w 26.11.0, wszystkie łatki eksperymentalne |
 
 W **Morphe 2.12.0** otwórz **Źródła → Yanosik Patches** i włącz **Przedpremierowe modyfikacje**,
 a następnie **Eksperymentalne wersje aplikacji**. Po powrocie do wyboru wersji Yanosika zobaczysz
@@ -47,8 +47,8 @@ bez wyznaczonej trasy.
 
 | Wersja ARM64 | Kod wersji | Stan mapy na licznikach |
 | --- | --- | --- |
-| 26.11.0 | 6012229 | Działanie potwierdzone na testowanej kopii aplikacji |
-| 26.11.1 | 6012232 | Eksperymentalna. Testowana aplikacja z PairIP nie uruchamia się po ponownym podpisaniu |
+| 26.11.0 | 6012229 | Potwierdzono działanie mapy na licznikach i nawigacji z aktywną trasą |
+| 26.11.1 | 6012232 | Eksperymentalna. Sprawdzono nakładanie łatek. Testowana aplikacja z PairIP nie uruchamia się po ponownym podpisaniu |
 
 > [!WARNING]
 > **Yanosik 26.11.1 z PairIP** wymaga rozwiązania problemu ze startem aplikacji przed użyciem mapy.

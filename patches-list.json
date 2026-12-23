@@ -53,6 +53,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -90,7 +99,7 @@
               },
               "isExperimental": true,
               "minSdk": 29,
-              "description": "The tested APKM redirected to Google Play on launch after signing."
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -148,6 +157,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -205,6 +223,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -262,6 +289,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -291,6 +327,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }
@@ -320,6 +365,15 @@
               "isExperimental": false,
               "minSdk": 28,
               "description": null
+            },
+            {
+              "version": "26.11.1",
+              "versionCodes": {
+                "ARM64_V8A": 6012232
+              },
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": "Experimental. The tested PairIP build redirected to Google Play on launch after signing."
             }
           ]
         }

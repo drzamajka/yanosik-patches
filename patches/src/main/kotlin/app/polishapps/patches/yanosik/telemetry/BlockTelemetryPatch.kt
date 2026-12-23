@@ -4,9 +4,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_WITH_PREVIEW
 import app.polishapps.patches.shared.Constants.YANOSIK_26_10_0
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_8_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_9_0
 import app.polishapps.patches.shared.MethodTarget
@@ -128,6 +129,35 @@ private val targetsByVersion = mapOf(
         workerResultFuture = "Lefj;",
         workerSuccessResult = "Ltkb;",
     ),
+    YANOSIK_26_11_1 to TelemetryTargets(
+        collectors = CoroutineCollectors(
+            classes = listOf(
+                "Lz40;", // AnalyticsManager
+                "Lha0;", // AnalyticsService
+                "Lgpm;", // UsageAnalyticsService
+                "Lx1b;", // KioskAnalyticsService
+                "Lvy;", // AdvertStatisticsManager
+                "Lflk;", // StatisticScanService
+                "Lb92;", // BtsService
+            ),
+            unit = "Lgkm;",
+        ),
+        // The wrapper is gone, so the SDK class is patched directly.
+        crashReporter = crashReporter(
+            "Lcom/google/firebase/crashlytics/FirebaseCrashlytics;",
+            "recordException",
+            "Ljava/lang/String;",
+        ),
+        analyticsClient = "Lycp;",
+        measurementConfig = "Lr4p;",
+        measurementDeactivated = "l0",
+        crashlyticsArbiter = "Lwg5;",
+        sessionsConfig = "Luob;",
+        listenableWorker = "Ltlb;",
+        workerFuture = "Lnlb;",
+        workerResultFuture = "Lcgj;",
+        workerSuccessResult = "Lrlb;",
+    ),
 )
 
 /**
@@ -174,7 +204,7 @@ val blockTelemetryPatch = bytecodePatch(
         "tower data collection. Location reporting for POI alerts and traffic keeps working.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK)
+    compatibleWith(COMPATIBILITY_YANOSIK_WITH_PREVIEW)
 
     execute {
         val targets = targetsFor(targetsByVersion)

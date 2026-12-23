@@ -10,7 +10,7 @@ import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_CLUSTER
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_26_11
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.methodFingerprint
@@ -43,7 +43,7 @@ private fun Element.named(tag: String, name: String): List<Element> {
 }
 
 private val clusterManifestPatch = resourcePatch {
-    compatibleWith(COMPATIBILITY_YANOSIK_CLUSTER)
+    compatibleWith(COMPATIBILITY_YANOSIK_26_11)
 
     execute {
         document("AndroidManifest.xml").use { manifest ->
@@ -427,7 +427,7 @@ val enableClusterMapPatch = bytecodePatch(
         "provides a cluster display (Car App API 6 or later).",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK_CLUSTER)
+    compatibleWith(COMPATIBILITY_YANOSIK_26_11)
     dependsOn(clusterManifestPatch)
 
     execute {

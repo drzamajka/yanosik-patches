@@ -14,6 +14,8 @@ import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import java.util.WeakHashMap;
+
 /**
  * Recolours the XML layouts on the home screen when the system is in dark mode.
  *
@@ -32,11 +34,12 @@ public final class DarkHomePatch {
     private static final int ON_SURFACE = 0xFFF1F5F7;
 
     private static final String LOG_TAG = "YanosikDarkHome";
+    private static final WeakHashMap<View, Boolean> observedRoots = new WeakHashMap<>();
 
     private DarkHomePatch() {
     }
 
-    /** Hooked right after the home screen sets its content view, before any fragment is added. */
+    /** Runs after content setup or when the dashboard becomes visible. */
     public static void apply(Activity activity) {
         if (!isNight(activity.getResources().getConfiguration())) {
             return;
@@ -48,6 +51,10 @@ public final class DarkHomePatch {
         }
 
         recolour(root);
+        // onStart can run repeatedly for the same view. Only install its listener once.
+        if (observedRoots.put(root, Boolean.TRUE) != null) {
+            return;
+        }
         // Fragments and list items arrive after this hook. Recolouring is cheap and only ever changes
         // light colours, so colours that were already replaced are left alone on later passes.
         root.getViewTreeObserver().addOnGlobalLayoutListener(

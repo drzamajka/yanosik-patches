@@ -9,9 +9,10 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_WITH_PREVIEW
 import app.polishapps.patches.shared.Constants.YANOSIK_26_10_0
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_8_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_9_0
 import app.polishapps.patches.shared.MethodTarget
@@ -261,6 +262,46 @@ private val targetsByVersion = mapOf(
             historyPopupButton = 0x7f141036,
         ),
     ),
+    YANOSIK_26_11_1 to AdsTargets(
+        entitlement = "Lc7g;",
+        bannerService = CoroutineBannerService(
+            MethodTarget("Lgy;", "c", listOf("Lgy;", "Z", "L"), "Ljava/lang/Object;"),
+        ),
+        premiumGates = listOf(
+            // Start-up adverts: the campaign fetch (`StartAppAdvertService` before) and the launcher.
+            MethodTarget("Lsfk;", "c", listOf("Lsfk;", "L"), "Ljava/lang/Object;"),
+            MethodTarget(LAUNCHER_ACTIVITY_26_11_0, "A0", listOf(LAUNCHER_ACTIVITY_26_11_0, "J", "L"), "Ljava/lang/Object;"),
+            // The main screen's upsell view.
+            MethodTarget("Lpl/neptis/core/ui/report/MainReportActivity;", "D0", returnType = "Z"),
+            suspendLambda("Lqsl;"),
+            suspendLambda("Lft;"),
+            MethodTarget("La43;", "invoke", listOf("L", "L", "L", "L"), "Ljava/lang/Object;"),
+            // Voice adverts.
+            MethodTarget("Lax;", "z0", returnType = "Z"),
+            MethodTarget("Lmpd;", "f", returnType = "Z"),
+            MethodTarget("Lrw;", "j0", listOf("L", "L"), "Z"),
+            MethodTarget("Lrw;", "k0", listOf("L"), "Z"),
+            // Builds the playback snapshot whose premium flag mutes server audio campaigns
+            // (`AudioAlertsService.tryToPlay` before).
+            MethodTarget("Lcj3;", "e", listOf("Ljava/util/List;", "L"), "Ljava/lang/Object;"),
+            // "More comfort, no ads" alert.
+            MethodTarget("Lp9m;", "g", listOf("L"), "L"),
+        ),
+        mapStyle = MapStyleTarget(
+            selector = MethodTarget("Lq7c;", "c", listOf("Lbbc;", "Lyac;"), "Ljava/lang/String;"),
+            styleEnum = "Lyac;",
+        ),
+        upsells = UpsellTargets(
+            proAlert = MethodTarget("Lho0;", "e", listOf("L", "Ljava/lang/Object;"), "Ljava/lang/Object;"),
+            proAlertModel = "Lkag;",
+            menuCard = MethodTarget("Lyg5;", "i", listOf("Lv4g;", "L", "I"), "V"),
+            cardTitle = "Lv4g;->c:Lbsj;",
+            titleResource = "Lbsj;->a:I",
+            upsellTitle = 0x7f1408d6,
+            historyPopup = MethodTarget("Ly7m;", "invoke", returnType = "Ljava/lang/Object;"),
+            historyPopupButton = 0x7f141037,
+        ),
+    ),
 )
 
 private fun Method.strings(): List<String> =
@@ -439,7 +480,7 @@ val removeAdsPatch = bytecodePatch(
         "and \"Enable PRO\" upsells, and selects the ad-free map style.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK)
+    compatibleWith(COMPATIBILITY_YANOSIK_WITH_PREVIEW)
 
     extendWith("extensions/extension.mpe")
 

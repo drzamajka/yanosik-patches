@@ -10,9 +10,10 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_WITH_PREVIEW
 import app.polishapps.patches.shared.Constants.YANOSIK_26_10_0
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_8_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_9_0
 import app.polishapps.patches.shared.MethodTarget
@@ -51,6 +52,8 @@ private data class DarkModeTargets(
     val tileRoot: String,
     /** Whether achievements forces day mode with `setLocalNightMode`, which has to be dropped. */
     val achievementsSetsNightMode: Boolean = true,
+    /** Use the initialized dashboard when its onCreate has no direct setContentView call. */
+    val dashboardOnStart: Boolean = false,
 )
 
 private val targetsByVersion = mapOf(
@@ -108,6 +111,20 @@ private val targetsByVersion = mapOf(
         bindTile = "n",
         tileBinding = "Lyg;",
         tileRoot = "b:Landroid/view/View;",
+    ),
+    YANOSIK_26_11_1 to DarkModeTargets(
+        forcedLightMode = listOf(
+            // Starting screen fragment wrapper and the report bar composable, as in 26.10.0.
+            MethodTarget("Ly05;", "invoke", listOf("Ljava/lang/Object;", "Ljava/lang/Object;"), "Ljava/lang/Object;"),
+            MethodTarget("Lt6o;", "h", listOf("Lkph;", "Log8;", "Ltwc;", "Lop3;", "I"), "V"),
+        ),
+        tileAdapter = "Ljf9;",
+        createTile = "o",
+        tileViewHolder = "Lrdh;",
+        bindTile = "n",
+        tileBinding = "Lzg;",
+        tileRoot = "b:Landroid/view/View;",
+        dashboardOnStart = true,
     ),
 )
 
@@ -280,7 +297,7 @@ val homeScreenDarkModePatch = bytecodePatch(
     description = "Makes the home screen, user profile settings and achievements follow the system light or dark theme.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK)
+    compatibleWith(COMPATIBILITY_YANOSIK_WITH_PREVIEW)
 
     extendWith("extensions/extension.mpe")
 
@@ -348,12 +365,20 @@ val homeScreenDarkModePatch = bytecodePatch(
         }
 
         // XML sections hardcode light colours with no night resource, so recolour them at runtime.
-        methodFingerprint(
-            DASHBOARD_ACTIVITY,
-            "onCreate",
-            parameters = listOf("Landroid/os/Bundle;"),
-            returnType = "V",
-        ).method.hookAfterSetContentView("apply(Landroid/app/Activity;)V")
+        val applyDashboard = "apply(Landroid/app/Activity;)V"
+        if (targets.dashboardOnStart) {
+            methodFingerprint(DASHBOARD_ACTIVITY, "onStart", returnType = "V").method.addInstruction(
+                0,
+                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->$applyDashboard",
+            )
+        } else {
+            methodFingerprint(
+                DASHBOARD_ACTIVITY,
+                "onCreate",
+                parameters = listOf("Landroid/os/Bundle;"),
+                returnType = "V",
+            ).method.hookAfterSetContentView(applyDashboard)
+        }
 
         // Home shortcuts grid: the card and tiles are created after the hook above, so recolour them
         // where they are created. `p1` is the fragment's root view.

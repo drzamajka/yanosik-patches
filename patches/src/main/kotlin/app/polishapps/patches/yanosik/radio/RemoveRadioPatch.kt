@@ -1,9 +1,10 @@
 package app.polishapps.patches.yanosik.radio
 
 import app.morphe.patcher.patch.bytecodePatch
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_WITH_PREVIEW
 import app.polishapps.patches.shared.Constants.YANOSIK_26_10_0
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_8_1
 import app.polishapps.patches.shared.Constants.YANOSIK_26_9_0
 import app.polishapps.patches.shared.MethodTarget
@@ -95,6 +96,21 @@ private val targetsByVersion = mapOf(
         radioNavigationState = "Ldxh;",
         radioButton = MethodTarget("Ln52;", "o", listOf("Lfrg;", "Lwvc;", "Lop3;", "I"), "V"),
     ),
+    YANOSIK_26_11_1 to RadioTargets(
+        playerService = CoroutineService("Ls1h;", unit = "Lgkm;"),
+        featureSwitch = FeatureSwitch(
+            MethodTarget("Lke5;", "a", returnType = "Ljava/util/List;"),
+            """
+                invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
+                move-result-object p0
+                return-object p0
+            """,
+        ),
+        radioNavigationStateResult = false,
+        navigationModels = navigationModels("Lp54;"),
+        radioNavigationState = "Lzxh;",
+        radioButton = MethodTarget("Lo52;", "o", listOf("Lbsg;", "Ltwc;", "Lop3;", "I"), "V"),
+    ),
 )
 
 /**
@@ -126,7 +142,7 @@ val removeRadioPatch = bytecodePatch(
         "its player, so the app no longer takes over the media controls (the player stays on 26.8.1 and 26.9.0).",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK)
+    compatibleWith(COMPATIBILITY_YANOSIK_WITH_PREVIEW)
 
     execute {
         val targets = targetsFor(targetsByVersion)

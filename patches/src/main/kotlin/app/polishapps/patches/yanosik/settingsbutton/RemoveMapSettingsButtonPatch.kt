@@ -1,8 +1,9 @@
 package app.polishapps.patches.yanosik.settingsbutton
 
 import app.morphe.patcher.patch.bytecodePatch
-import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.COMPATIBILITY_YANOSIK_26_11
 import app.polishapps.patches.shared.Constants.YANOSIK_26_11_0
+import app.polishapps.patches.shared.Constants.YANOSIK_26_11_1
 import app.polishapps.patches.shared.MethodTarget
 import app.polishapps.patches.shared.replaceBody
 import app.polishapps.patches.shared.targetsFor
@@ -10,6 +11,7 @@ import app.polishapps.patches.shared.targetsFor
 /** Map settings cog button composable. */
 private val targetsByVersion = mapOf(
     YANOSIK_26_11_0 to MethodTarget("Lygj;", "c", listOf("Lwfj;", "Lwvc;", "Lop3;", "I"), "V"),
+    YANOSIK_26_11_1 to MethodTarget("Lvhj;", "c", listOf("Lugj;", "Ltwc;", "Lop3;", "I"), "V"),
 )
 
 /**
@@ -23,7 +25,7 @@ val removeMapSettingsButtonPatch = bytecodePatch(
     description = "Removes the settings cog button from the map.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_YANOSIK_26_11_0)
+    compatibleWith(COMPATIBILITY_YANOSIK_26_11)
 
     execute {
         targetsFor(targetsByVersion).fingerprint().method.replaceBody("return-void")

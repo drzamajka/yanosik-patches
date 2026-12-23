@@ -31,6 +31,14 @@ object Constants {
         minSdk = 28,
     )
 
+    private val TARGET_26_11_1 = AppTarget(
+        version = YANOSIK_26_11_1,
+        versionCodes = mapOf(SupportedAbi.ARM64_V8A to 6012232),
+        isExperimental = true,
+        minSdk = 29,
+        description = "Experimental. The tested PairIP build redirected to Google Play on launch after signing.",
+    )
+
     private fun yanosik(vararg targets: AppTarget) = Compatibility(
         name = "Yanosik",
         packageName = "pl.neptis.yanosik.mobi.android",
@@ -48,17 +56,9 @@ object Constants {
      */
     val COMPATIBILITY_YANOSIK = yanosik(TARGET_26_8_1, TARGET_26_9_0, TARGET_26_10_0, TARGET_26_11_0)
 
-    /** For patches written against 26.11.0 only. */
-    val COMPATIBILITY_YANOSIK_26_11_0 = yanosik(TARGET_26_11_0)
-
-    val COMPATIBILITY_YANOSIK_CLUSTER = yanosik(
-        TARGET_26_11_0,
-        AppTarget(
-            version = YANOSIK_26_11_1,
-            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 6012232),
-            isExperimental = true,
-            minSdk = 29,
-            description = "The tested APKM redirected to Google Play on launch after signing.",
-        ),
+    val COMPATIBILITY_YANOSIK_WITH_PREVIEW = yanosik(
+        TARGET_26_8_1, TARGET_26_9_0, TARGET_26_10_0, TARGET_26_11_0, TARGET_26_11_1,
     )
+
+    val COMPATIBILITY_YANOSIK_26_11 = yanosik(TARGET_26_11_0, TARGET_26_11_1)
 }
